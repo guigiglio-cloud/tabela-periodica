@@ -1,0 +1,699 @@
+<title>Tabela Periódica Divertida</title>
+<meta name="claude:search" content="Tabela periódica interativa em português para crianças. Toque em qualquer um dos 118 elementos para ver um átomo animado, curiosidades e a massa atômica. Tem busca, cores por família ou estado físico, explicação do átomo e um quiz de 10 perguntas. Parecida com um livro de ciências colorido.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: cabeçalho brincalhão, tabela larga que rola de lado no celular, seções de aprendizado e quiz empilhadas */
+:root{
+  --bg:#E8F1FF; --surface:#FFFFFF; --surface2:#F2F6FF; --ink:#1B2147; --ink2:#46507A; --line:#CBD7F4;
+  --accent:#3557FF; --on-accent:#FFFFFF; --good:#1E9E55; --bad:#D6404A;
+  --tile-ink:#1B2147; --tile-ink2:#38426F;
+  --nao-metal:#7BE3A0; --nobre:#CBA9FF; --alcalino:#FF8F8F; --alcalinoterroso:#FFB866; --transicao:#FFE15C;
+  --pos:#7FD7F7; --semimetal:#BDE97C; --halogenio:#FF9DD3; --lantanideo:#93AAFF; --actinideo:#62D8C8;
+  --solido:#FFB866; --liquido:#74C4FF; --gasoso:#A8F0D8; --desconhecido:#D5D9EC;
+  --proton:#FF5A5F; --neutron:#4DA3FF; --electron:#FFC83D; --electron-line:#A86F00; --nuc:#F6F8FF;
+  --display:'Fredoka','Trebuchet MS',system-ui,sans-serif; --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12162E; --surface:#1C2244; --surface2:#252C57; --ink:#F1F3FF; --ink2:#B6BDE2; --line:#343D70;
+  --accent:#8CA0FF; --on-accent:#10152F; --good:#4FD58A; --bad:#FF7C85; --desconhecido:#9AA1C8; --nuc:#2A315E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12162E; --surface:#1C2244; --surface2:#252C57; --ink:#F1F3FF; --ink2:#B6BDE2; --line:#343D70;
+  --accent:#8CA0FF; --on-accent:#10152F; --good:#4FD58A; --bad:#FF7C85; --desconhecido:#9AA1C8; --nuc:#2A315E; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1360px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button{font-family:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* cabeçalho */
+.hero{padding:36px 0 8px;display:grid;gap:18px;justify-items:start}
+.hero h1{font-size:clamp(38px,7.4vw,76px);display:flex;flex-wrap:wrap;gap:6px 22px}
+.hero .w{display:inline-flex;gap:4px}
+.hero .l{display:inline-grid;place-items:center;min-width:.9em;height:1.12em;padding:0 .08em;border-radius:.22em;background:var(--c);color:var(--tile-ink);
+  animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes pop{from{transform:translateY(24px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.hero .sub{font-size:clamp(18px,2.4vw,24px);max-width:36em;color:var(--ink2);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 20px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bubble{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:880px}
+.bubble p{flex:1 1 280px;min-width:0}
+.bubble b{font-family:var(--display);font-weight:600;color:var(--accent);margin-right:6px}
+
+/* seções */
+section{margin-top:44px}
+.sec-h{display:grid;gap:6px;margin-bottom:16px}
+.sec-h h2{font-size:clamp(28px,4.4vw,42px)}
+.sec-h p{color:var(--ink2);font-weight:600;max-width:46em}
+
+/* barra de ferramentas */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.search{flex:1 1 260px;max-width:420px;display:flex;flex-direction:column;gap:2px}
+.search label{font-weight:800;font-size:14px;color:var(--ink2)}
+.search input{height:46px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font:700 17px var(--body);width:100%}
+.seg{display:flex;border:2px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;align-self:flex-end}
+.seg button{border:0;background:transparent;padding:10px 18px;font-weight:800;font-size:16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.lg{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px 5px 8px;font-weight:800;font-size:15px;cursor:pointer}
+.lg i{width:20px;height:20px;border-radius:7px;background:var(--c)}
+.lg[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.info{min-height:30px;color:var(--ink2);font-weight:700;margin-bottom:10px}
+.info b{color:var(--ink)}
+
+/* tabela */
+.scroller{overflow-x:auto;padding:6px 4px 14px;margin:0 -4px}
+.pt{min-width:1180px;display:grid;grid-template-columns:26px repeat(18,minmax(0,1fr));grid-template-rows:24px repeat(7,auto) 10px auto auto;gap:4px}
+.lab{display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink2);border-radius:8px;transition:background .15s,color .15s}
+.lab.on{background:var(--accent);color:var(--on-accent)}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;aspect-ratio:1/1.1;
+  padding:13px 2px 3px;border:0;border-radius:12px;background:var(--fam);color:var(--tile-ink);cursor:pointer;
+  transition:transform .15s,opacity .2s,box-shadow .15s}
+.pt[data-view=estado] .tile{background:var(--est)}
+.tile:hover,.tile:focus-visible{transform:scale(1.15);z-index:3;box-shadow:0 8px 18px rgba(15,20,60,.35)}
+.tile.dim{opacity:.16}
+.tn{position:absolute;top:4px;left:6px;font-size:11px;font-weight:800;color:var(--tile-ink2)}
+.ts{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.1vw,28px);line-height:1}
+.tm{font-size:9.5px;font-weight:800;line-height:1.15;margin-top:3px;max-width:100%;color:var(--tile-ink2)}
+.tm.long{font-size:8.5px;letter-spacing:-.2px}
+.ph{aspect-ratio:1/1.1;min-width:0;border:2.5px dashed var(--fam);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:12px;line-height:1.2;padding:2px}
+.ph small{font-size:8.5px;font-weight:700;color:var(--ink2)}
+.ph.dim{opacity:.25}
+.hint{color:var(--ink2);font-weight:700;font-size:14px;margin-top:2px}
+
+/* como ler + átomo */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:22px;min-width:0}
+.card h3{font-size:24px;margin-bottom:10px}
+.read{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.demo{position:relative;width:132px;aspect-ratio:1/1.12;border-radius:16px;background:var(--nao-metal);color:var(--tile-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.demo .a{position:absolute;top:7px;left:10px;font-size:15px}
+.demo .b{font-family:var(--display);font-size:54px;font-weight:600;line-height:1}
+.demo .c{font-size:14px;margin-top:2px}
+.demo .d{font-size:12px;color:var(--tile-ink2)}
+.k{position:absolute;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:800;border:2px solid var(--surface)}
+ol.keys{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.keys li{display:flex;gap:10px;align-items:baseline;font-weight:600}
+ol.keys .k{position:static;flex:none;transform:translateY(4px)}
+.tips{display:grid;gap:10px;margin-top:6px;font-weight:600}
+.tips p{display:flex;gap:10px}
+.tips .dot{flex:none;width:14px;height:14px;border-radius:5px;margin-top:8px;background:var(--accent)}
+.atomrow{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:22px;align-items:center}
+.atomrow svg{width:100%;height:auto;display:block}
+.atomrow .atext{display:grid;gap:10px;font-weight:600}
+.lg3{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:800;font-size:15px}
+.lg3 span{display:inline-flex;align-items:center;gap:6px}
+.lg3 i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--bd,transparent)}
+.slide{display:grid;gap:6px;margin-top:6px}
+.slide label{font-weight:800}
+.slide input[type=range]{width:100%;accent-color:var(--accent);height:32px}
+.ring{fill:none;stroke:var(--line);stroke-width:1.6;stroke-dasharray:3 5}
+.el{fill:var(--electron);stroke:var(--electron-line);stroke-width:1.4}
+.pr{fill:var(--proton)} .ne{fill:var(--neutron)}
+.nuc{fill:var(--nuc);stroke:var(--line);stroke-width:2}
+
+/* quiz */
+.quiz{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,32px);max-width:860px}
+.qhead{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:800}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--good)} .dots i.no{background:var(--bad)} .dots i.now{outline:3px solid var(--accent);outline-offset:2px}
+.q{font-family:var(--display);font-weight:500;font-size:clamp(22px,3.4vw,30px);line-height:1.3;margin-bottom:16px;text-wrap:balance}
+.q .big{display:inline-grid;place-items:center;min-width:2.2em;padding:0 .3em;border-radius:12px;background:var(--transicao);color:var(--tile-ink);font-weight:600}
+.q em{font-style:normal;color:var(--accent)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opt{border:2.5px solid var(--line);background:var(--surface2);border-radius:16px;padding:14px 16px;font:800 19px var(--body);cursor:pointer;text-align:left;transition:transform .12s}
+.opt:hover:not([disabled]){transform:translateY(-2px);border-color:var(--accent)}
+.opt.good{background:var(--good);border-color:var(--good);color:#fff}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;display:grid;gap:10px;font-weight:700}
+.fb .row{display:flex;flex-wrap:wrap;gap:10px}
+.end{display:grid;gap:12px;justify-items:start}
+.stars{display:flex;gap:6px}
+.stars svg{width:38px;height:38px}
+
+footer{margin-top:50px;color:var(--ink2);font-weight:600;font-size:15px;max-width:60em}
+
+/* ficha do elemento */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,14,40,.62);display:flex;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{position:relative;width:min(880px,100%);max-height:100%;overflow:auto;background:var(--surface);border-radius:28px;border:2px solid var(--line)}
+.m-head{display:flex;align-items:center;gap:18px;padding:20px 72px 20px 22px;background:var(--fam);color:var(--tile-ink)}
+.m-sym{flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:22px;background:rgba(255,255,255,.62);font-family:var(--display);font-weight:600;font-size:48px;line-height:1}
+.m-kick{font-weight:800;font-size:15px}
+.m-head h2{font-size:clamp(30px,5vw,46px)}
+.x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.7);color:var(--tile-ink);font-size:28px;line-height:1;cursor:pointer;font-weight:700}
+.m-body{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:22px;padding:22px}
+.m-atom{display:grid;gap:10px;align-content:start}
+.m-atom svg{width:100%;height:auto;display:block;background:var(--surface2);border-radius:22px}
+.m-info{display:grid;gap:14px;align-content:start;min-width:0}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cnt{border-radius:16px;padding:8px 6px;text-align:center;background:var(--surface2);font-weight:800;font-size:14px;line-height:1.25}
+.cnt b{display:block;font-family:var(--display);font-size:28px;font-weight:600;line-height:1.1}
+.cnt i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:4px;border:2px solid var(--bd,transparent)}
+dl.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-weight:700}
+dl.facts dt{color:var(--ink2)} dl.facts dd{margin:0;min-width:0}
+.pill{display:inline-block;border-radius:999px;padding:0 12px;background:var(--c);color:var(--tile-ink);font-weight:800;font-size:15px}
+.fun{background:var(--surface2);border-radius:18px;padding:14px 16px;font-weight:600}
+.fun b{font-family:var(--display);font-weight:600;color:var(--accent);display:block;font-size:19px}
+.m-nav{display:flex;justify-content:space-between;gap:10px;padding:0 22px 22px}
+
+@media (max-width:640px){
+  .m-body,.atomrow{grid-template-columns:1fr}
+  .read{grid-template-columns:1fr;justify-items:start}
+  .m-head{padding-right:64px;gap:12px}
+  .m-sym{width:70px;height:70px;font-size:36px;border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .l{animation:none}
+  .tile,.btn,.opt{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <h1 id="titulo"><span class="w">Tabela</span><span class="w">Periódica</span></h1>
+  <p class="sub">Tudo o que existe no universo é feito de elementos. Aqui estão os 118 que os cientistas já descobriram. Toque em um para conhecer de perto!</p>
+  <div class="chips"><span class="chip">118 elementos</span><span class="chip">7 linhas</span><span class="chip">18 colunas</span><span class="chip">1 quiz para jogar</span></div>
+  <div class="cta">
+    <a class="btn pri" href="#tabela">Explorar a tabela</a>
+    <a class="btn" href="#atomo">O que é um átomo?</a>
+    <a class="btn" href="#jogo">Jogar o quiz</a>
+  </div>
+  <div class="bubble"><p><b>Sabia que?</b><span id="fato"></span></p><button class="btn" id="outro" type="button">Outra curiosidade</button></div>
+</header>
+
+<section id="tabela" aria-labelledby="h-tab">
+  <div class="sec-h"><h2 id="h-tab">Explore os elementos</h2>
+  <p>Cada quadradinho é um elemento. Escolha como pintar a tabela e toque em uma cor para destacar uma família.</p></div>
+  <div class="tools">
+    <div class="search"><label for="q">Procurar</label><input id="q" type="search" placeholder="ouro, Fe ou 26" autocomplete="off"></div>
+    <div class="seg" role="group" aria-label="Pintar a tabela por"><button type="button" id="v-fam" aria-pressed="true">Por família</button><button type="button" id="v-est" aria-pressed="false">Por estado físico</button></div>
+  </div>
+  <div class="legend" id="legend" role="group" aria-label="Filtrar por cor"></div>
+  <p class="info" id="info" aria-live="polite"></p>
+  <div class="scroller" id="scroller"><div class="pt" id="pt" data-view="familia"></div></div>
+  <p class="hint">No celular, deslize a tabela para o lado para ver todas as colunas.</p>
+</section>
+
+<section aria-labelledby="h-ler">
+  <div class="sec-h"><h2 id="h-ler">Como ler a tabela</h2><p>Parece complicado, mas dá para aprender em um minuto.</p></div>
+  <div class="cards">
+    <div class="card">
+      <h3>Um quadradinho por dentro</h3>
+      <div class="read">
+        <div class="demo" aria-hidden="true"><span class="a">8</span><span class="b">O</span><span class="c">Oxigênio</span><span class="d">15,999</span>
+          <span class="k" style="top:-8px;left:-8px">1</span><span class="k" style="top:34px;right:-10px">2</span><span class="k" style="bottom:22px;left:-10px">3</span><span class="k" style="bottom:-8px;right:-8px">4</span></div>
+        <ol class="keys">
+          <li><span class="k">1</span><span><b>Número atômico.</b> Quantos prótons o átomo tem.</span></li>
+          <li><span class="k">2</span><span><b>Símbolo.</b> O apelido do elemento, com 1 ou 2 letras.</span></li>
+          <li><span class="k">3</span><span><b>Nome.</b> Como o elemento se chama.</span></li>
+          <li><span class="k">4</span><span><b>Massa atômica.</b> Quanto o átomo pesa, em uma escala especial.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Linhas e colunas</h3>
+      <div class="tips">
+        <p><span class="dot"></span><span>Cada <b>linha</b> é um <b>período</b>. O número da linha diz quantas camadas de elétrons o átomo tem.</span></p>
+        <p><span class="dot"></span><span>Cada <b>coluna</b> é um <b>grupo</b>. Quem mora na mesma coluna tem jeitos parecidos, como uma família.</span></p>
+        <p><span class="dot"></span><span>Os números crescem da esquerda para a direita, linha por linha. O 1 é o hidrogênio e o 118 é o oganessônio.</span></p>
+        <p><span class="dot"></span><span>Passe o mouse em um elemento e veja acender o número da linha e da coluna dele.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atomo" aria-labelledby="h-at">
+  <div class="sec-h"><h2 id="h-at">O átomo por dentro</h2><p>Tudo é feito de átomos, pequenos demais para ver, até com lupa.</p></div>
+  <div class="card">
+    <div class="atomrow">
+      <div id="mini"></div>
+      <div class="atext">
+        <p>No meio fica o <b>núcleo</b>, com <b>prótons</b> e <b>nêutrons</b>. Em volta, os <b>elétrons</b> giram em caminhos chamados <b>camadas</b>.</p>
+        <div class="lg3"><span style="--c:var(--proton)"><i></i>prótons</span><span style="--c:var(--neutron)"><i></i>nêutrons</span><span style="--c:var(--electron);--bd:var(--electron-line)"><i></i>elétrons</span></div>
+        <p>O número de prótons decide qual é o elemento. Mexa no controle e veja o átomo mudar!</p>
+        <div class="slide"><label for="zs">Prótons: <span id="zv">6</span> → <span id="zn">Carbono (C)</span></label><input id="zs" type="range" min="1" max="118" step="1" value="6"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jogo" aria-labelledby="h-jg">
+  <div class="sec-h"><h2 id="h-jg">Quiz dos elementos</h2><p>10 perguntas sobre os elementos mais famosos. Dá para errar e tentar de novo.</p></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<footer>As massas atômicas estão arredondadas. Quando aparece ≈, o elemento é instável e o número é aproximado. O estado físico vale para a temperatura ambiente, perto de 25 graus.</footer>
+</div>
+
+<div class="ov" id="ov" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="m-head" id="m-head">
+      <div class="m-sym" id="m-sym"></div>
+      <div><p class="m-kick" id="m-kick"></p><h2 id="m-title"></h2></div>
+      <button class="x" id="m-close" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div class="m-body">
+      <div class="m-atom"><div id="m-atom"></div>
+        <div class="lg3"><span style="--c:var(--proton)"><i></i>prótons</span><span style="--c:var(--neutron)"><i></i>nêutrons</span><span style="--c:var(--electron);--bd:var(--electron-line)"><i></i>elétrons</span></div>
+        <p id="m-note" style="font-size:14px;font-weight:700;color:var(--ink2)"></p></div>
+      <div class="m-info">
+        <div class="counts" id="m-counts"></div>
+        <dl class="facts" id="m-facts"></dl>
+        <div class="fun"><b>Você sabia?</b><span id="m-fun"></span></div>
+      </div>
+    </div>
+    <div class="m-nav"><button class="btn" id="m-prev" type="button">← Anterior</button><button class="btn" id="m-next" type="button">Próximo →</button></div>
+  </div>
+</div>
+
+<script>
+const CATS={
+ 'nao-metal':{n:'Não metais',d:'Formam o ar, a água e os seres vivos. Muitos não conduzem eletricidade.'},
+ 'nobre':{n:'Gases nobres',d:'Calmos e reservados: quase não reagem com ninguém. Brilham nos letreiros de neon.'},
+ 'alcalino':{n:'Metais alcalinos',d:'Muito agitados! Reagem com força com a água e são macios como manteiga.'},
+ 'alcalinoterroso':{n:'Alcalino-terrosos',d:'Primos dos alcalinos, só que mais calmos. Estão nos ossos, no giz e nos fogos de artifício.'},
+ 'transicao':{n:'Metais de transição',d:'Os metais famosos: ferro, cobre, prata e ouro. Fortes e brilhantes.'},
+ 'pos':{n:'Outros metais',d:'Metais mais macios, como o alumínio das latinhas e o estanho das conservas.'},
+ 'semimetal':{n:'Semimetais',d:'Meio metal, meio não metal. O silício deles faz os chips dos computadores.'},
+ 'halogenio':{n:'Halogênios',d:'Muito reativos. O cloro limpa a piscina e o flúor protege os dentes.'},
+ 'lantanideo':{n:'Lantanídeos',d:'Chamados de terras-raras. Estão escondidos em celulares, ímãs e telas.'},
+ 'actinideo':{n:'Actinídeos',d:'Quase todos são radioativos e raros. O urânio é um deles.'}
+};
+const STS={
+ solido:{n:'Sólido',d:'Dá para segurar na mão, como o ferro e o ouro.'},
+ liquido:{n:'Líquido',d:'Escorre como água. Só dois elementos são líquidos na temperatura ambiente.'},
+ gasoso:{n:'Gasoso',d:'Fica solto no ar, como o oxigênio e o hélio.'},
+ desconhecido:{n:'Ninguém sabe',d:'São feitos em laboratório e duram tão pouco que ninguém viu de perto.'}
+};
+const RAW=[
+[1,'H','Hidrogênio',1.008,'É o elemento mais leve e mais comum do universo. As estrelas, como o Sol, são feitas principalmente dele!'],
+[2,'He','Hélio',4.0026,'É mais leve que o ar, por isso faz os balões flutuarem. Também deixa sua voz fina e engraçada!'],
+[3,'Li','Lítio',6.94,'É o metal mais leve de todos. Está na bateria do seu celular e do seu tablet.'],
+[4,'Be','Berílio',9.0122,'Esse metal é leve e muito duro. Algumas pedras preciosas, como a esmeralda, têm um pouquinho dele.'],
+[5,'B','Boro',10.81,'Ajuda as plantas a crescer e está nos vidros resistentes ao calor, como os de forno.'],
+[6,'C','Carbono',12.011,'Está em todos os seres vivos, inclusive em você! O diamante e o grafite do lápis são feitos só dele.'],
+[7,'N','Nitrogênio',14.007,'Quase 4 de cada 5 partes do ar que respiramos são dele. Também ajuda as plantas a crescer.'],
+[8,'O','Oxigênio',15.999,'É o gás que a gente respira para viver! Também está na água que bebemos.'],
+[9,'F','Flúor',18.998,'Está na pasta de dente e ajuda a proteger o esmalte contra as cáries.'],
+[10,'Ne','Neônio',20.18,'Faz brilhar em vermelho-alaranjado os letreiros luminosos das lojas.'],
+[11,'Na','Sódio',22.99,'Junto com o cloro forma o sal de cozinha. Sozinho, é um metal tão macio que dá para cortar com faca!'],
+[12,'Mg','Magnésio',24.305,'Queima com uma luz branca bem forte. Está em fogos de artifício e nas folhas verdes das plantas.'],
+[13,'Al','Alumínio',26.982,'É leve e não enferruja. Faz as latinhas de refrigerante, as panelas e os aviões.'],
+[14,'Si','Silício',28.085,'Está na areia e nas pedras. Com ele se fazem os chips de computadores e celulares.'],
+[15,'P','Fósforo',30.974,'Está nos seus ossos e dentes. Também é usado na cabeça dos palitos de fósforo.'],
+[16,'S','Enxofre',32.06,'É amarelo e cheira a ovo podre! Aparece perto de vulcões.'],
+[17,'Cl','Cloro',35.45,'Deixa a água da piscina limpinha, acabando com os germes. Também forma o sal de cozinha.'],
+[18,'Ar','Argônio',39.948,'É um gás tão preguiçoso que quase não reage com nada. Fica dentro de algumas lâmpadas.'],
+[19,'K','Potássio',39.098,'Está na banana! Ajuda os músculos e o coração a funcionarem direitinho.'],
+[20,'Ca','Cálcio',40.078,'Deixa ossos e dentes fortes. Também está no leite, no queijo e no giz.'],
+[21,'Sc','Escândio',44.956,'É um metal raro. Uma pitada dele deixa o alumínio mais forte, em bicicletas e equipamentos esportivos.'],
+[22,'Ti','Titânio',47.867,'É forte como o aço, mas bem mais leve. Serve para aviões, foguetes e até para implantes de dentes.'],
+[23,'V','Vanádio',50.942,'Deixa o aço duro e resistente. Muitas ferramentas, como chaves, levam um pouco dele.'],
+[24,'Cr','Cromo',51.996,'Dá aquele brilho de espelho às peças de carros e às torneiras que não enferrujam.'],
+[25,'Mn','Manganês',54.938,'Está nas pilhas e deixa o aço mais resistente. Seu corpo precisa de uma quantidade bem pequena.'],
+[26,'Fe','Ferro',55.845,'Está no seu sangue e leva oxigênio pelo corpo. Também é usado em pontes, prédios e panelas.'],
+[27,'Co','Cobalto',58.933,'Dá a cor azul-escura a vidros e cerâmicas. Também está em ímãs e baterias.'],
+[28,'Ni','Níquel',58.693,'Está em muitas moedas e não enferruja. Também ajuda a fazer baterias.'],
+[29,'Cu','Cobre',63.546,'É laranja-avermelhado e conduz muito bem a eletricidade. Está em fios e panelas.'],
+[30,'Zn','Zinco',65.38,'Protege o ferro da ferrugem e ajuda seu corpo a combater doenças.'],
+[31,'Ga','Gálio',69.723,'Derrete na sua mão! É um metal que vira líquido só com o calor do corpo.'],
+[32,'Ge','Germânio',72.63,'Foi previsto antes de ser descoberto! Hoje ajuda a fazer fibras ópticas e aparelhos eletrônicos.'],
+[33,'As','Arsênio',74.922,'É muito venenoso, por isso só é usado com muito cuidado. Aparece em algumas rochas.'],
+[34,'Se','Selênio',78.971,'Seu corpo precisa de uma quantidade minúscula dele. Está na castanha-do-pará!'],
+[35,'Br','Bromo',79.904,'É um dos únicos dois elementos líquidos na temperatura ambiente. Tem cor vermelho-escura e cheiro forte.'],
+[36,'Kr','Criptônio',83.798,'Seu nome quer dizer escondido em grego. É um gás nobre usado em algumas lâmpadas e flashes.'],
+[37,'Rb','Rubídio',85.468,'É um metal macio e muito agitado, que reage rápido com o ar. Cientistas o usam em relógios superprecisos.'],
+[38,'Sr','Estrôncio',87.62,'Dá cor vermelha vibrante aos fogos de artifício.'],
+[39,'Y','Ítrio',88.906,'Seu nome vem da vila de Ytterby, na Suécia. Ajuda a fazer lâmpadas LED e lasers.'],
+[40,'Zr','Zircônio',91.224,'Resiste muito bem ao calor e à ferrugem. Está em usinas de energia e em joias que imitam diamante.'],
+[41,'Nb','Nióbio',92.906,'O Brasil é o maior produtor do mundo! Ele deixa o aço leve e forte, usado em foguetes.'],
+[42,'Mo','Molibdênio',95.95,'Deixa o aço bem forte e aguenta muito calor. As plantas também precisam dele.'],
+[43,'Tc','Tecnécio',98,'Foi o primeiro elemento feito por humanos em laboratório. Médicos o usam em exames por imagem.'],
+[44,'Ru','Rutênio',101.07,'É um metal raro e duro, usado em peças eletrônicas e em pontas de canetas.'],
+[45,'Rh','Ródio',102.91,'É um dos metais mais raros e caros. Deixa joias brilhantes e ajuda a limpar a fumaça dos carros.'],
+[46,'Pd','Paládio',106.42,'Ajuda a limpar a fumaça do escapamento dos carros e também é usado em joias.'],
+[47,'Ag','Prata',107.87,'Brilha como espelho e é a melhor condutora de eletricidade. Também é usada em joias e moedas.'],
+[48,'Cd','Cádmio',112.41,'É um metal tóxico, por isso é usado com cuidado. Já foi muito usado em pilhas recarregáveis.'],
+[49,'In','Índio',114.82,'Está nas telas sensíveis ao toque do celular e do tablet.'],
+[50,'Sn','Estanho',118.71,'Cobre as latas de conserva para não enferrujarem. Misturado com cobre, forma o bronze.'],
+[51,'Sb','Antimônio',121.76,'Os antigos egípcios o usavam como maquiagem para os olhos.'],
+[52,'Te','Telúrio',127.6,'É um semimetal raro, usado em painéis solares. Seu nome vem da palavra latina para Terra.'],
+[53,'I','Iodo',126.9,'Ajuda a glândula tireoide. Está no sal de cozinha iodado e serve para limpar machucados.'],
+[54,'Xe','Xenônio',131.29,'Faz brilhar os faróis de alguns carros e é usado em motores de naves espaciais.'],
+[55,'Cs','Césio',132.91,'É um metal macio e dourado. Relógios feitos com ele são tão precisos que quase não atrasam em milhões de anos.'],
+[56,'Ba','Bário',137.33,'Dá cor verde aos fogos de artifício. Em exames, uma bebida com ele ajuda os médicos a ver o estômago.'],
+[57,'La','Lantânio',138.91,'Seu nome quer dizer escondido. Está em lentes de câmeras e em algumas baterias.'],
+[58,'Ce','Cério',140.12,'Está nos isqueiros, que fazem faíscas! Também ajuda a polir vidros.'],
+[59,'Pr','Praseodímio',140.91,'Dá cor verde-amarelada a vidros e cerâmicas e entra na fabricação de ímãs fortes.'],
+[60,'Nd','Neodímio',144.24,'Faz os ímãs mais fortes que existem, que ficam em fones de ouvido e alto-falantes.'],
+[61,'Pm','Promécio',145,'É raríssimo e radioativo. Seu nome vem de Prometeu, que roubou o fogo dos deuses.'],
+[62,'Sm','Samário',150.36,'Faz ímãs que aguentam o calor. Seu nome vem de um mineral chamado samarskita.'],
+[63,'Eu','Európio',151.96,'Seu nome vem do continente Europa. Brilha em tintas especiais das notas de euro, para evitar falsificações.'],
+[64,'Gd','Gadolínio',157.25,'Ajuda os médicos a ver imagens nítidas nos exames de ressonância magnética.'],
+[65,'Tb','Térbio',158.93,'Brilha em verde nas lâmpadas e telas antigas. Seu nome vem da vila sueca de Ytterby.'],
+[66,'Dy','Disprósio',162.5,'Seu nome quer dizer difícil de conseguir, em grego. Está em ímãs de carros elétricos.'],
+[67,'Ho','Hólmio',164.93,'Seu nome vem de Estocolmo, que em latim se chamava Holmia. É um dos metais mais magnéticos que existem.'],
+[68,'Er','Érbio',167.26,'Ajuda a levar a internet pelos cabos de fibra óptica, até no fundo do mar.'],
+[69,'Tm','Túlio',168.93,'É um dos metais mais raros da Terra. Seu nome vem de Thule, uma terra antiga do norte.'],
+[70,'Yb','Itérbio',173.05,'Seu nome vem da vila sueca de Ytterby. Está em relógios muito precisos.'],
+[71,'Lu','Lutécio',174.97,'Seu nome vem de Lutécia, o nome antigo de Paris. É usado em exames médicos por imagem.'],
+[72,'Hf','Háfnio',178.49,'Seu nome vem de Hafnia, o nome latino de Copenhague. Está em chips de computador e em usinas nucleares.'],
+[73,'Ta','Tântalo',180.95,'Está em quase todo celular! Seu nome vem de um personagem da mitologia grega.'],
+[74,'W','Tungstênio',183.84,'Era o metal que dava luz nas lâmpadas antigas e aguenta temperaturas altíssimas.'],
+[75,'Re','Rênio',186.21,'É um dos metais mais raros e aguenta calor extremo. Está em motores de jatos.'],
+[76,'Os','Ósmio',190.23,'É o elemento mais denso: um pedacinho dele pesa muito mais do que parece!'],
+[77,'Ir','Irídio',192.22,'É raro na Terra, mas aparece em camadas de rocha da época em que os dinossauros desapareceram.'],
+[78,'Pt','Platina',195.08,'Não enferruja e é rara e valiosa. É usada em joias e em carros.'],
+[79,'Au','Ouro',196.97,'Brilha sem enferrujar e é um metal precioso. Faz joias, medalhas e coroas há milhares de anos.'],
+[80,'Hg','Mercúrio',200.59,'É o único metal líquido na temperatura ambiente. Mas é venenoso, não se deve tocar!'],
+[81,'Tl','Tálio',204.38,'É um metal macio e venenoso. Seu nome vem da palavra grega para broto verde.'],
+[82,'Pb','Chumbo',207.2,'É um metal pesado e macio. Era usado em canos e tintas, mas hoje evitamos por ser tóxico.'],
+[83,'Bi','Bismuto',208.98,'Forma cristais coloridos em formato de escada. Está em alguns remédios para o estômago.'],
+[84,'Po','Polônio',209,'Foi descoberto por Marie Curie, que deu a ele o nome do seu país de origem: a Polônia.'],
+[85,'At','Astato',210,'É um dos elementos mais raros da natureza. Seu nome significa instável em grego.'],
+[86,'Rn','Radônio',222,'É um gás radioativo que sai bem devagar de algumas rochas.'],
+[87,'Fr','Frâncio',223,'Foi descoberto na França e dura poucos minutos antes de se transformar em outro elemento.'],
+[88,'Ra','Rádio',226,'Foi descoberto por Marie e Pierre Curie. Já foi usado em relógios que brilham no escuro.'],
+[89,'Ac','Actínio',227,'Brilha com uma luz azulada no escuro, porque é radioativo.'],
+[90,'Th','Tório',232.04,'Seu nome vem de Thor, o deus do trovão. É radioativo.'],
+[91,'Pa','Protactínio',231.04,'É raríssimo e aparece em minérios de urânio.'],
+[92,'U','Urânio',238.03,'É usado como combustível em usinas nucleares para produzir eletricidade. É radioativo.'],
+[93,'Np','Netúnio',237,'Seu nome vem do planeta Netuno. Foi o primeiro elemento depois do urânio a ser criado em laboratório.'],
+[94,'Pu','Plutônio',244,'Seu nome vem de Plutão. Os cientistas o produzem em usinas nucleares.'],
+[95,'Am','Amerício',243,'Seu nome vem das Américas. Está nos detectores de fumaça da sua casa!'],
+[96,'Cm','Cúrio',247,'Uma homenagem a Marie e Pierre Curie. É radioativo e brilha no escuro.'],
+[97,'Bk','Berquélio',247,'Seu nome vem da cidade de Berkeley, na Califórnia, onde foi criado.'],
+[98,'Cf','Califórnio',251,'Seu nome vem do estado da Califórnia, nos Estados Unidos, onde foi criado.'],
+[99,'Es','Einstênio',252,'Seu nome homenageia o cientista Albert Einstein. Só existe em laboratórios, em quantidades minúsculas.'],
+[100,'Fm','Férmio',257,'Uma homenagem ao físico Enrico Fermi. É feito em laboratório e dura muito pouco.'],
+[101,'Md','Mendelévio',258,'Uma homenagem a Dmitri Mendeleev, o cientista russo que criou a primeira tabela periódica!'],
+[102,'No','Nobélio',259,'Seu nome homenageia Alfred Nobel, criador do Prêmio Nobel.'],
+[103,'Lr','Laurêncio',266,'Uma homenagem a Ernest Lawrence, que inventou uma máquina que acelera partículas.'],
+[104,'Rf','Rutherfórdio',267,'Uma homenagem ao físico Ernest Rutherford, o pai da física nuclear.'],
+[105,'Db','Dúbnio',268,'Seu nome vem da cidade russa de Dubna, onde cientistas fazem novos elementos.'],
+[106,'Sg','Seabórgio',269,'Foi batizado em homenagem ao químico Glenn Seaborg, que ainda estava vivo quando recebeu a honra.'],
+[107,'Bh','Bóhrio',270,'Seu nome homenageia Niels Bohr, que ajudou a explicar como são os átomos.'],
+[108,'Hs','Hássio',277,'Seu nome vem de Hesse, um estado da Alemanha. Dura só alguns segundos.'],
+[109,'Mt','Meitnério',278,'Uma homenagem a Lise Meitner, cientista que ajudou a descobrir a fissão nuclear.'],
+[110,'Ds','Darmstádio',281,'Seu nome vem da cidade alemã de Darmstadt, onde foi criado em laboratório.'],
+[111,'Rg','Roentgênio',282,'Uma homenagem a Wilhelm Röntgen, que descobriu os raios X, os mesmos da radiografia!'],
+[112,'Cn','Copernício',285,'Seu nome homenageia Nicolau Copérnico, que mostrou que a Terra gira em torno do Sol.'],
+[113,'Nh','Nihônio',286,'Foi descoberto no Japão. Nihon é como os japoneses chamam o próprio país.'],
+[114,'Fl','Fleróvio',289,'Seu nome homenageia o laboratório russo Flerov, onde são criados novos elementos.'],
+[115,'Mc','Moscóvio',290,'Seu nome vem da região de Moscou, na Rússia.'],
+[116,'Lv','Livermório',293,'Seu nome vem do laboratório Lawrence Livermore, nos Estados Unidos.'],
+[117,'Ts','Tenesso',294,'Seu nome vem do estado do Tennessee, nos Estados Unidos. É um dos elementos mais novos.'],
+[118,'Og','Oganessônio',294,'É o último elemento da tabela atual. Seu nome homenageia o cientista russo Yuri Oganessian.']
+];
+const EL=RAW.map(([z,s,n,m,f])=>({z,s,n,m,f,cat:catOf(z),st:stOf(z)}));
+const LAT={11:'natrium',19:'kalium',26:'ferrum',29:'cuprum',47:'argentum',50:'stannum',51:'stibium',74:'wolframium',79:'aurum',80:'hydrargyrum',82:'plumbum'};
+const POOL=[1,2,3,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,26,28,29,30,35,47,50,53,78,79,80,82,92];
+const FATOS=[
+ 'Seu corpo é feito principalmente de oxigênio, carbono, hidrogênio e nitrogênio.',
+ 'A água é feita de 2 átomos de hidrogênio e 1 de oxigênio. Por isso a fórmula é H₂O!',
+ 'Na temperatura ambiente, só dois elementos são líquidos: o bromo e o mercúrio.',
+ 'A tabela periódica foi criada em 1869 pelo cientista russo Dmitri Mendeleev. Ele deixou espaços vazios para elementos que ainda não tinham sido descobertos!',
+ 'Os elementos mais pesados da tabela não existem na natureza. Foram criados por cientistas em laboratórios.',
+ 'Os átomos de ouro foram criados em explosões e colisões de estrelas, há bilhões de anos.',
+ 'O hélio é o segundo elemento mais comum do universo, depois do hidrogênio.',
+ 'Tudo o que você vê é feito de elementos: o ar, a água, as plantas, o celular, as estrelas e até você!'
+];
+function catOf(z){
+ if([2,10,18,36,54,86,118].includes(z))return'nobre';
+ if([3,11,19,37,55,87].includes(z))return'alcalino';
+ if([4,12,20,38,56,88].includes(z))return'alcalinoterroso';
+ if([9,17,35,53,85,117].includes(z))return'halogenio';
+ if([5,14,32,33,51,52].includes(z))return'semimetal';
+ if([1,6,7,8,15,16,34].includes(z))return'nao-metal';
+ if(z>=57&&z<=71)return'lantanideo';
+ if(z>=89&&z<=103)return'actinideo';
+ if([13,31,49,50,81,82,83,84,113,114,115,116].includes(z))return'pos';
+ return'transicao';
+}
+function stOf(z){
+ if([1,2,7,8,9,10,17,18,36,54,86].includes(z))return'gasoso';
+ if(z===35||z===80)return'liquido';
+ if(z>=100||z===85||z===87)return'desconhecido';
+ return'solido';
+}
+function periodOf(z){return z<=2?1:z<=10?2:z<=18?3:z<=36?4:z<=54?5:z<=86?6:7}
+function pos(z){
+ if(z===1)return{p:1,g:1};
+ if(z===2)return{p:1,g:18};
+ if(z<=4)return{p:2,g:z-2};
+ if(z<=10)return{p:2,g:z+8};
+ if(z<=12)return{p:3,g:z-10};
+ if(z<=18)return{p:3,g:z};
+ if(z<=36)return{p:4,g:z-18};
+ if(z<=54)return{p:5,g:z-36};
+ if(z<=56)return{p:6,g:z-54};
+ if(z<=71)return{p:6,g:z-54,f:'lan'};
+ if(z<=86)return{p:6,g:z-68};
+ if(z<=88)return{p:7,g:z-86};
+ if(z<=103)return{p:7,g:z-86,f:'act'};
+ return{p:7,g:z-100};
+}
+/* f-block: La..Lu ficam nas colunas 3 a 17 da fileira extra */
+function fcol(z){return z<=71?z-57+3:z-89+3}
+function shells(z){
+ const EX={24:[2,8,13,1],29:[2,8,18,1],41:[2,8,18,12,1],42:[2,8,18,13,1],44:[2,8,18,15,1],45:[2,8,18,16,1],46:[2,8,18,18],47:[2,8,18,18,1],57:[2,8,18,18,9,2],58:[2,8,18,19,9,2],64:[2,8,18,25,9,2],78:[2,8,18,32,17,1],79:[2,8,18,32,18,1],89:[2,8,18,32,18,9,2],90:[2,8,18,32,18,10,2],91:[2,8,18,32,20,9,2],92:[2,8,18,32,21,9,2],93:[2,8,18,32,22,9,2],96:[2,8,18,32,25,9,2],103:[2,8,18,32,32,8,3]};
+ if(EX[z])return EX[z];
+ const order=[[1,2],[2,2],[2,6],[3,2],[3,6],[4,2],[3,10],[4,6],[5,2],[4,10],[5,6],[6,2],[4,14],[5,10],[6,6],[7,2],[5,14],[6,10],[7,6]];
+ const s=[0,0,0,0,0,0,0,0];let left=z;
+ for(const [n,cap] of order){if(left<=0)break;const t=Math.min(cap,left);s[n]+=t;left-=t}
+ return s.slice(1).filter(x=>x>0);
+}
+const REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const fmtMass=m=>(Number.isInteger(m)?'≈ ':'')+String(m).replace('.',',');
+function neutrons(e){return Math.max(0,Math.round(e.m)-e.z)}
+
+/* ---------- átomo em SVG ---------- */
+function atomSVG(z){
+ const e=EL[z-1],N=neutrons(e),sh=shells(z),S=sh.length;
+ const R=14+Math.sqrt(z)*1.3,r0=R+18,step=S>1?Math.min(34,(142-r0)/(S-1)):0;
+ const er=S<=3?5.5:S<=5?4.6:3.8;
+ let o='<svg viewBox="0 0 300 300" role="img" aria-label="Modelo do átomo de '+e.n+': '+z+' prótons e '+S+' camadas de elétrons">';
+ sh.forEach((cnt,i)=>{
+  const r=r0+i*step,dir=i%2?-1:1;
+  o+='<circle class="ring" cx="150" cy="150" r="'+r.toFixed(1)+'"/><g>';
+  if(!REDUCE)o+='<animateTransform attributeName="transform" type="rotate" from="0 150 150" to="'+(360*dir)+' 150 150" dur="'+(9+i*5)+'s" repeatCount="indefinite"/>';
+  for(let k=0;k<cnt;k++){const a=Math.PI*2*k/cnt+i*.7;o+='<circle class="el" cx="'+(150+r*Math.cos(a)).toFixed(1)+'" cy="'+(150+r*Math.sin(a)).toFixed(1)+'" r="'+er+'"/>'}
+  o+='</g>';
+ });
+ o+='<circle class="nuc" cx="150" cy="150" r="'+R.toFixed(1)+'"/>';
+ const p=Math.min(z,22),n=Math.min(N,22),m=p+n;
+ if(m===1){o+='<circle class="pr" cx="150" cy="150" r="7"/>'}
+ else{
+  const sp=(R-4)/Math.sqrt(m+.5),dr=Math.min(6.5,sp*.62);
+  for(let i=0;i<m;i++){
+   const rr=sp*Math.sqrt(i+.5),a=i*2.39996,isN=Math.floor((i+1)*n/m)>Math.floor(i*n/m);
+   o+='<circle class="'+(isN?'ne':'pr')+'" cx="'+(150+rr*Math.cos(a)).toFixed(1)+'" cy="'+(150+rr*Math.sin(a)).toFixed(1)+'" r="'+dr.toFixed(1)+'"/>';
+  }
+ }
+ return o+'</svg>';
+}
+
+/* ---------- título colorido ---------- */
+(function(){
+ const cols=['--alcalino','--alcalinoterroso','--transicao','--nao-metal','--pos','--lantanideo','--halogenio','--semimetal','--actinideo','--nobre'];
+ let i=0;
+ document.querySelectorAll('#titulo .w').forEach(w=>{
+  const t=w.textContent;w.setAttribute('aria-label',t);w.textContent='';
+  for(const ch of t){const s=document.createElement('span');s.className='l';s.setAttribute('aria-hidden','true');s.textContent=ch;s.style.setProperty('--c','var('+cols[i%cols.length]+')');s.style.setProperty('--i',i);w.appendChild(s);i++}
+ });
+})();
+
+/* ---------- curiosidades ---------- */
+let fi=Math.floor(Math.random()*FATOS.length);
+function fato(){$('fato').textContent=FATOS[fi%FATOS.length];fi++}
+fato();$('outro').addEventListener('click',fato);
+
+/* ---------- tabela ---------- */
+const pt=$('pt'),tiles=[],phs=[];
+const colLabs={},rowLabs={};
+(function build(){
+ for(let g=1;g<=18;g++){const d=document.createElement('div');d.className='lab';d.textContent=g;d.style.gridColumn=g+1;d.style.gridRow=1;pt.appendChild(d);colLabs[g]=d}
+ for(let p=1;p<=7;p++){const d=document.createElement('div');d.className='lab';d.textContent=p;d.style.gridColumn=1;d.style.gridRow=p+1;pt.appendChild(d);rowLabs[p]=[d]}
+ [['lan',10,6],['act',11,7]].forEach(([k,row,p])=>{const d=document.createElement('div');d.className='lab';d.textContent=p;d.style.gridColumn=1;d.style.gridRow=row;pt.appendChild(d);rowLabs[p].push(d)});
+ EL.forEach(e=>{
+  const ps=pos(e.z),b=document.createElement('button');
+  b.type='button';b.className='tile';b.dataset.z=e.z;
+  b.style.setProperty('--fam','var(--'+e.cat+')');b.style.setProperty('--est','var(--'+e.st+')');
+  const col=ps.f?fcol(e.z)+1:ps.g+1,row=ps.f?(ps.f==='lan'?10:11):ps.p+1;
+  b.style.gridColumn=col;b.style.gridRow=row;
+  b.setAttribute('aria-label',e.n+', símbolo '+e.s+', número '+e.z);
+  b.innerHTML='<span class="tn">'+e.z+'</span><span class="ts">'+e.s+'</span><span class="tm'+(e.n.length>=10?' long':'')+'">'+e.n+'</span>';
+  b.addEventListener('click',()=>openEl(e.z,b));
+  b.addEventListener('pointerenter',()=>hl(e.z,true));b.addEventListener('pointerleave',()=>hl(e.z,false));
+  b.addEventListener('focus',()=>hl(e.z,true));b.addEventListener('blur',()=>hl(e.z,false));
+  pt.appendChild(b);tiles.push(b);
+ });
+ [['lantanideo','57–71','Lantanídeos',7],['actinideo','89–103','Actinídeos',8]].forEach(([c,n,t,row])=>{
+  const b=document.createElement('button');b.type='button';b.className='ph';b.dataset.cat=c;
+  b.style.setProperty('--fam','var(--'+c+')');b.style.gridColumn=4;b.style.gridRow=row;
+  b.setAttribute('aria-label',t+', elementos '+n+'. Mostrar essa família');
+  b.innerHTML=n+'<small>'+t+'</small>';
+  b.addEventListener('click',()=>{if(view==='familia')setFilter(filter===c?null:c)});
+  pt.appendChild(b);phs.push(b);
+ });
+})();
+function hl(z,on){const ps=pos(z);colLabs[ps.g]&&colLabs[ps.g].classList.toggle('on',on);if(ps.f){const c=colLabs[fcol(z)];c&&c.classList.toggle('on',on)}
+ rowLabs[ps.p].forEach(d=>d.classList.toggle('on',on))}
+
+let view='familia',filter=null,query='';
+function renderLegend(){
+ const src=view==='familia'?CATS:STS,key=view==='familia'?'--':'--';
+ $('legend').innerHTML=Object.keys(src).map(k=>'<button type="button" class="lg" data-k="'+k+'" style="--c:var('+key+k+')" aria-pressed="'+(filter===k)+'"><i></i>'+src[k].n+'</button>').join('');
+ $('legend').querySelectorAll('.lg').forEach(b=>b.addEventListener('click',()=>setFilter(filter===b.dataset.k?null:b.dataset.k)));
+}
+function apply(){
+ const q=norm(query.trim());let shown=0;
+ tiles.forEach((b,i)=>{
+  const e=EL[i],okF=!filter||(view==='familia'?e.cat===filter:e.st===filter);
+  const okQ=!q||norm(e.n).includes(q)||norm(e.s)===q||String(e.z)===q;
+  const ok=okF&&okQ;b.classList.toggle('dim',!ok);if(ok)shown++;
+ });
+ phs.forEach(b=>b.classList.toggle('dim',!!q||(!!filter&&(view!=='familia'||filter!==b.dataset.cat))));
+ const info=$('info'),src=view==='familia'?CATS:STS;
+ if(q)info.innerHTML=shown?'<b>'+shown+'</b> '+(shown===1?'elemento encontrado.':'elementos encontrados.')+(shown===1?' Aperte Enter para abrir.':''):'Nenhum elemento com esse nome. Tente outro!';
+ else if(filter)info.innerHTML='<b>'+src[filter].n+'.</b> '+src[filter].d;
+ else info.textContent=view==='familia'?'Toque em uma cor para destacar uma família.':'Toque em uma cor para ver quem é sólido, líquido ou gasoso.';
+}
+function setFilter(k){filter=k;renderLegend();apply()}
+function setView(v){
+ view=v;filter=null;pt.dataset.view=v;
+ $('v-fam').setAttribute('aria-pressed',v==='familia');$('v-est').setAttribute('aria-pressed',v==='estado');
+ renderLegend();apply();
+}
+$('v-fam').addEventListener('click',()=>setView('familia'));
+$('v-est').addEventListener('click',()=>setView('estado'));
+$('q').addEventListener('input',ev=>{query=ev.target.value;apply()});
+$('q').addEventListener('keydown',ev=>{
+ if(ev.key==='Enter'){const q=norm(query.trim());if(!q)return;const hit=tiles.filter((b,i)=>!b.classList.contains('dim'));if(hit.length===1)openEl(+hit[0].dataset.z,hit[0])}
+});
+renderLegend();apply();
+
+/* ---------- ficha do elemento ---------- */
+let cur=1,opener=null;
+function openEl(z,from){
+ cur=z;if(from)opener=from;
+ const e=EL[z-1],ps=pos(z),N=neutrons(e),sh=shells(z);
+ $('m-head').style.setProperty('--fam','var(--'+e.cat+')');
+ $('m-sym').textContent=e.s;$('m-title').textContent=e.n;
+ $('m-kick').textContent=CATS[e.cat].n+' · elemento número '+z;
+ $('m-atom').innerHTML=atomSVG(z);
+ $('m-note').textContent=(z>22||N>22)?'Este átomo tem tantas partículas que desenhamos só algumas no núcleo.':'';
+ $('m-counts').innerHTML=
+  '<div class="cnt" style="--c:var(--proton)"><b>'+z+'</b><i></i>prótons</div>'+
+  '<div class="cnt" style="--c:var(--neutron)"><b>'+(Number.isInteger(e.m)||N>0?'≈ ':'')+N+'</b><i></i>nêutrons</div>'+
+  '<div class="cnt" style="--c:var(--electron);--bd:var(--electron-line)"><b>'+z+'</b><i></i>elétrons</div>';
+ let lugar=ps.f?'Linha '+ps.p+', na fileira especial dos '+(ps.f==='lan'?'lantanídeos':'actinídeos'):'Linha '+ps.p+' · Coluna '+ps.g;
+ let facts=
+  '<dt>Família</dt><dd><span class="pill" style="--c:var(--'+e.cat+')">'+CATS[e.cat].n+'</span></dd>'+
+  '<dt>Estado</dt><dd><span class="pill" style="--c:var(--'+e.st+')">'+STS[e.st].n+'</span></dd>'+
+  '<dt>Massa atômica</dt><dd>'+fmtMass(e.m)+'</dd>'+
+  '<dt>Na tabela</dt><dd>'+lugar+'</dd>'+
+  '<dt>Camadas</dt><dd>'+sh.length+' ('+sh.join(' · ')+' elétrons)</dd>';
+ if(LAT[z])facts+='<dt>Símbolo</dt><dd>'+e.s+' vem do nome em latim: '+LAT[z]+'.</dd>';
+ $('m-facts').innerHTML=facts;
+ $('m-fun').textContent=e.f;
+ $('ov').hidden=false;document.body.style.overflow='hidden';
+ $('m-close').focus({preventScroll:true});$('sheet').scrollTop=0;
+}
+function closeEl(){$('ov').hidden=true;document.body.style.overflow='';if(opener&&document.contains(opener))opener.focus({preventScroll:true})}
+$('m-close').addEventListener('click',closeEl);
+$('ov').addEventListener('click',ev=>{if(ev.target===$('ov'))closeEl()});
+$('m-prev').addEventListener('click',()=>openEl(cur===1?118:cur-1));
+$('m-next').addEventListener('click',()=>openEl(cur===118?1:cur+1));
+document.addEventListener('keydown',ev=>{
+ if($('ov').hidden)return;
+ if(ev.key==='Escape'){closeEl();return}
+ if(ev.key==='ArrowLeft'){openEl(cur===1?118:cur-1)}
+ if(ev.key==='ArrowRight'){openEl(cur===118?1:cur+1)}
+ if(ev.key==='Tab'){
+  const f=[...$('sheet').querySelectorAll('button')];const a=f[0],b=f[f.length-1];
+  if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();b.focus()}
+  else if(!ev.shiftKey&&document.activeElement===b){ev.preventDefault();a.focus()}
+ }
+});
+
+/* ---------- átomo da seção "O átomo por dentro" ---------- */
+function mini(z){const e=EL[z-1];$('mini').innerHTML=atomSVG(z);$('zv').textContent=z;$('zn').textContent=e.n+' ('+e.s+')'}
+$('zs').addEventListener('input',ev=>mini(+ev.target.value));
+mini(6);
+
+/* ---------- quiz ---------- */
+const quiz=$('quiz');
+let Q=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function best(){try{return +localStorage.getItem('tp-best')||0}catch(e){return 0}}
+function saveBest(v){try{localStorage.setItem('tp-best',v)}catch(e){}}
+function introQuiz(){
+ const b=best();
+ quiz.innerHTML='<div class="end"><h3 style="font-size:28px">Pronto para o desafio?</h3><p>Você vai descobrir símbolos, nomes e adivinhar elementos pelas pistas.'+(b?' Seu melhor resultado até agora: <b>'+b+' de 10</b>.':'')+'</p><button class="btn pri" id="go" type="button">Começar</button></div>';
+ $('go').addEventListener('click',startQuiz);
+}
+function mkQuestion(z){
+ const e=EL[z-1],type=Math.floor(Math.random()*3);
+ const others=shuffle(POOL.filter(x=>x!==z)).slice(0,3).map(x=>EL[x-1]);
+ const all=shuffle([e].concat(others));
+ if(type===0)return{z,html:'Qual é o símbolo do elemento <em>'+e.n+'</em>?',opts:all.map(x=>({t:x.s,ok:x.z===z}))};
+ if(type===1)return{z,html:'Que elemento tem o símbolo <span class="big">'+e.s+'</span>?',opts:all.map(x=>({t:x.n,ok:x.z===z}))};
+ const clue=e.f.replace(new RegExp(e.n,'gi'),'_____');
+ return{z,html:'Quem sou eu? <em>'+clue+'</em>',opts:all.map(x=>({t:x.n,ok:x.z===z}))};
+}
+function startQuiz(){
+ Q={i:0,score:0,res:[],qs:shuffle(POOL).slice(0,10).map(mkQuestion),done:false};
+ renderQ();
+}
+function dotsHTML(){return '<div class="dots" aria-hidden="true">'+Q.qs.map((_,k)=>'<i class="'+(Q.res[k]===true?'ok':Q.res[k]===false?'no':'')+(k===Q.i&&Q.res[k]===undefined?' now':'')+'"></i>').join('')+'</div>'}
+function renderQ(){
+ const q=Q.qs[Q.i];
+ quiz.innerHTML='<div class="qhead"><span>Pergunta '+(Q.i+1)+' de 10</span>'+dotsHTML()+'<span>Acertos: '+Q.score+'</span></div>'+
+  '<p class="q">'+q.html+'</p><div class="opts" id="opts">'+q.opts.map((o,k)=>'<button type="button" class="opt" data-k="'+k+'">'+o.t+'</button>').join('')+'</div><div class="fb" id="fb" aria-live="polite"></div>';
+ quiz.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.k)));
+}
+function answer(k){
+ const q=Q.qs[Q.i];if(Q.res[Q.i]!==undefined)return;
+ const ok=q.opts[k].ok;Q.res[Q.i]=ok;if(ok)Q.score++;
+ const bs=quiz.querySelectorAll('.opt');
+ bs.forEach((b,i)=>{b.disabled=true;if(q.opts[i].ok)b.classList.add('good');else if(i===k)b.classList.add('bad')});
+ const e=EL[q.z-1],praise=['Isso aí!','Mandou bem!','Acertou!','Muito bem!'],oops=['Quase!','Não foi dessa vez.','Ops! Agora você já sabe.'];
+ const msg=(ok?praise[Math.floor(Math.random()*praise.length)]:oops[Math.floor(Math.random()*oops.length)]);
+ const last=Q.i===9;
+ $('fb').innerHTML='<p><b>'+msg+'</b> '+e.n+' tem o símbolo <b>'+e.s+'</b>'+(LAT[q.z]?', que vem do latim '+LAT[q.z]:'')+'. '+e.f+'</p>'+
+  '<div class="row"><button class="btn pri" id="nx" type="button">'+(last?'Ver resultado':'Próxima pergunta')+'</button><button class="btn" id="see" type="button">Ver na ficha</button></div>';
+ $('nx').addEventListener('click',()=>{if(last)endQuiz();else{Q.i++;renderQ();quiz.querySelector('.opt').focus({preventScroll:true})}});
+ $('see').addEventListener('click',ev=>openEl(q.z,ev.currentTarget));
+ $('nx').focus({preventScroll:true});
+ const dots=quiz.querySelector('.dots');if(dots)dots.outerHTML=dotsHTML();
+}
+function star(on){return '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.3,22 12,18 5.7,22 7.5,14.5 2,9.5 9,9" fill="'+(on?'var(--electron)':'var(--line)')+'" stroke="'+(on?'var(--electron-line)':'var(--line)')+'" stroke-width="1.2" stroke-linejoin="round"/></svg>'}
+function endQuiz(){
+ const s=Q.score,n=s>=10?5:s>=8?4:s>=6?3:s>=4?2:1,prev=best();
+ if(s>prev)saveBest(s);
+ const t=s>=9?'Você é um cientista de verdade!':s>=7?'Muito bom! Você conhece a tabela!':s>=4?'Bom começo! Explore mais a tabela e tente de novo.':'Cada tentativa ensina algo novo. Vamos de novo?';
+ quiz.innerHTML='<div class="end"><h3 style="font-size:30px">'+s+' de 10</h3><div class="stars" role="img" aria-label="'+n+' de 5 estrelas">'+[1,2,3,4,5].map(i=>star(i<=n)).join('')+'</div><p><b>'+t+'</b>'+(s>prev&&prev>0?' Esse é o seu novo recorde!':'')+'</p><div class="cta"><button class="btn pri" id="again" type="button">Jogar de novo</button><a class="btn" href="#tabela">Voltar à tabela</a></div></div>';
+ $('again').addEventListener('click',startQuiz);
+}
+introQuiz();
+</script>
